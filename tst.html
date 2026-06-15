@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Read Currency</title>
+</head>
+<body>
+
+<h2>Read Currency</h2>
+
+<input type="text" id="money">
+<button onclick="readMoney()">Read</button>
+
+<p id="result"></p>
+
+<script>
+function readMoney() {
+
+    let m = parseFloat(document.getElementById("money").value).toFixed(2);
+
+    let one = [
+        "Zero",
+        "One",
+        "Two",
+        "Three",
+        "Four",
+        "Five",
+        "Six",
+        "Seven",
+        "Eight",
+        "Nine"
+    ];
+
+    let ten = [
+        "",
+        "Ten",
+        "Twenty",
+        "Thirty",
+        "Forty",
+        "Fifty",
+        "Sixty",
+        "Seventy",
+        "Eighty",
+        "Ninety"
+    ];
+
+    let oneKh = [
+        "សូន្យ",
+        "មួយ",
+        "ពីរ",
+        "បី",
+        "បួន",
+        "ប្រាំ",
+        "ប្រាំមួយ",
+        "ប្រាំពីរ",
+        "ប្រាំបី",
+        "ប្រាំបួន"
+    ];
+
+    let tenKh = [
+        "",
+        "ដប់",
+        "ម្ភៃ",
+        "សាមសិប",
+        "សែសិប",
+        "ហាសិប",
+        "ហុកសិប",
+        "ចិតសិប",
+        "ប៉ែតសិប",
+        "កៅសិប"
+    ];
+
+    let eng = "";
+    let kh = "";
+
+    if (m.length >= 3) {
+        eng = one[m[0]] + " Hundred " +
+              ten[m[1]] + " " +
+              one[m[2]];
+
+        kh = oneKh[m[0]] + " រយ " +
+             tenKh[m[1]] + " " +
+             oneKh[m[2]];
+    }
+
+    if (m.length > 3) {
+        eng += " and " +
+               ten[m[4]] + " " +
+               one[m[5]] + " Cents";
+
+        kh += " និង " +
+              tenKh[m[4]] + " " +
+              oneKh[m[5]] + " សេន";
+    }
+
+    document.getElementById("result").innerHTML =
+        "<b>English:</b> " + eng +
+        "<br><b>Khmer:</b> " + kh;
+}
+</script>
+
+</body>
+</html>
